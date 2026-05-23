@@ -1,0 +1,652 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8"/>
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+/>
+
+<title>Usuario Shopee</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap"
+rel="stylesheet"
+/>
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Roboto',sans-serif;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+background:#f5f5f5;
+max-width:430px;
+margin:auto;
+overflow-x:hidden;
+padding-bottom:30px;
+color:#222;
+}
+
+/* HEADER */
+
+.header{
+height:66px;
+background:#ee4d2d;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 16px;
+position:sticky;
+top:0;
+z-index:999;
+box-shadow:
+0 3px 14px rgba(0,0,0,.08);
+}
+
+.header-left{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.logo{
+width:42px;
+height:42px;
+border-radius:14px;
+background:rgba(255,255,255,.16);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:20px;
+color:#fff;
+backdrop-filter:blur(6px);
+}
+
+.header-title{
+font-size:19px;
+font-weight:900;
+color:#fff;
+}
+
+.notify{
+width:42px;
+height:42px;
+border-radius:14px;
+background:rgba(255,255,255,.16);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:18px;
+color:#fff;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+padding:18px 16px 0;
+}
+
+.hero-card{
+background:linear-gradient(
+135deg,
+#ee4d2d,
+#ff7b5c
+);
+
+border-radius:28px;
+padding:22px;
+color:#fff;
+position:relative;
+overflow:hidden;
+box-shadow:
+0 12px 28px rgba(238,77,45,.24);
+}
+
+.hero-card::before{
+content:'';
+position:absolute;
+right:-40px;
+top:-40px;
+width:150px;
+height:150px;
+background:rgba(255,255,255,.08);
+border-radius:50%;
+}
+
+.hero-top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+position:relative;
+z-index:2;
+}
+
+.profile{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.avatar{
+width:58px;
+height:58px;
+border-radius:18px;
+background:rgba(255,255,255,.18);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+backdrop-filter:blur(6px);
+}
+
+.user-info h2{
+font-size:20px;
+font-weight:900;
+}
+
+.user-info p{
+margin-top:4px;
+font-size:12px;
+opacity:.9;
+}
+
+.online{
+padding:8px 14px;
+border-radius:999px;
+background:#fff;
+color:#ee4d2d;
+font-size:12px;
+font-weight:800;
+}
+
+.hero-stats{
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:12px;
+margin-top:24px;
+position:relative;
+z-index:2;
+}
+
+.stat{
+background:rgba(255,255,255,.14);
+border:1px solid rgba(255,255,255,.12);
+border-radius:18px;
+padding:14px;
+backdrop-filter:blur(6px);
+}
+
+.stat-number{
+font-size:24px;
+font-weight:900;
+}
+
+.stat-label{
+margin-top:6px;
+font-size:12px;
+opacity:.9;
+}
+
+/* SECTION */
+
+.section{
+padding:22px 16px 0;
+}
+
+.section-title{
+font-size:20px;
+font-weight:900;
+margin-bottom:14px;
+}
+
+/* ACTIONS */
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+
+.action{
+background:#fff;
+border-radius:26px;
+padding:18px;
+border:1px solid #eee;
+box-shadow:
+0 4px 18px rgba(0,0,0,.03);
+cursor:pointer;
+transition:.2s;
+min-height:165px;
+display:flex;
+flex-direction:column;
+justify-content:flex-start;
+}
+
+.action:active{
+transform:scale(.98);
+}
+
+.icon{
+width:60px;
+height:60px;
+border-radius:18px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:25px;
+margin-bottom:18px;
+}
+
+.red{
+background:#fff1ee;
+color:#ee4d2d;
+}
+
+.green{
+background:#eefbf8;
+color:#26aa99;
+}
+
+.blue{
+background:#eef5ff;
+color:#3478ff;
+}
+
+.orange{
+background:#fff7eb;
+color:#ff9800;
+}
+
+.action-title{
+font-size:16px;
+font-weight:900;
+color:#222;
+}
+
+.action-desc{
+margin-top:8px;
+font-size:12px;
+line-height:19px;
+color:#777;
+}
+
+/* INFO */
+
+.info-box{
+margin-top:18px;
+background:#fff;
+border-radius:26px;
+padding:18px;
+border:1px solid #eee;
+box-shadow:
+0 4px 18px rgba(0,0,0,.03);
+}
+
+.info-line{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:16px 0;
+border-bottom:1px solid #f2f2f2;
+}
+
+.info-line:last-child{
+border:none;
+padding-bottom:0;
+}
+
+.info-left{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:14px;
+color:#555;
+}
+
+.info-right{
+font-size:14px;
+font-weight:700;
+color:#222;
+}
+
+/* ANIMATION */
+
+.hero-card,
+.action,
+.info-box{
+animation:show .25s ease;
+}
+
+@keyframes show{
+
+from{
+opacity:0;
+transform:translateY(10px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+::-webkit-scrollbar{
+display:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+<div class="header-left">
+
+<div class="logo">
+<i class="fa-solid fa-store"></i>
+</div>
+
+<div class="header-title">
+Painel Shope7
+</div>
+
+</div>
+
+<div class="notify">
+<i class="fa-solid fa-bell"></i>
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<div class="hero">
+
+<div class="hero-card">
+
+<div class="hero-top">
+
+<div class="profile">
+
+<div class="avatar">
+<i class="fa-solid fa-user"></i>
+</div>
+
+<div class="user-info">
+
+<h2 id="userName">
+Usuário
+</h2>
+
+<p>
+Painel profissional de anúncios
+</p>
+
+</div>
+
+</div>
+
+<div class="online">
+ONLINE
+</div>
+
+</div>
+
+<div class="hero-stats">
+
+<div class="stat">
+
+<div
+class="stat-number"
+id="totalProdutos"
+>
+0
+</div>
+
+<div class="stat-label">
+Produtos
+</div>
+
+</div>
+
+<div class="stat">
+
+<div class="stat-number">
+30d
+</div>
+
+<div class="stat-label">
+Vencimento
+</div>
+
+</div>
+
+<div class="stat">
+
+<div class="stat-number">
+ON
+</div>
+
+<div class="stat-label">
+Status
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- GERENCIAMENTO -->
+
+<div class="section">
+
+<div class="section-title">
+Gerenciamento
+</div>
+
+<div class="grid">
+
+<!-- CRIAR -->
+
+<div
+class="action"
+onclick="window.location.href='criar-produtos.html'"
+>
+
+<div class="icon red">
+<i class="fa-solid fa-plus"></i>
+</div>
+
+<div class="action-title">
+Criar Produto
+</div>
+
+<div class="action-desc">
+Cadastrar novos produtos e anúncios.
+</div>
+
+</div>
+
+<!-- PRODUTOS -->
+
+<div
+class="action"
+onclick="window.location.href='gerenciar-produtos.html'"
+>
+
+<div class="icon green">
+<i class="fa-solid fa-box-open"></i>
+</div>
+
+<div class="action-title">
+Meus Produtos
+</div>
+
+<div class="action-desc">
+Editar anúncios e copiar links.
+</div>
+
+</div>
+
+<!-- SISTEMA -->
+
+<div class="action">
+
+<div class="icon blue">
+<i class="fa-solid fa-chart-line"></i>
+</div>
+
+<div class="action-title">
+Sistema
+</div>
+
+<div class="action-desc">
+Painel online funcionando normalmente.
+</div>
+
+</div>
+
+<!-- SEGURANÇA -->
+
+<div class="action">
+
+<div class="icon orange">
+<i class="fa-solid fa-shield-halved"></i>
+</div>
+
+<div class="action-title">
+Segurança
+</div>
+
+<div class="action-desc">
+Sistema protegido e criptografado.
+</div>
+
+</div>
+
+</div>
+
+<!-- INFO -->
+
+<div class="info-box">
+
+<div class="info-line">
+
+<div class="info-left">
+
+<i class="fa-solid fa-user-check"></i>
+
+<div>
+Conta
+</div>
+
+</div>
+
+<div class="info-right">
+Ativa
+</div>
+
+</div>
+
+<div class="info-line">
+
+<div class="info-left">
+
+<i class="fa-solid fa-clock"></i>
+
+<div>
+Último acesso
+</div>
+
+</div>
+
+<div class="info-right">
+Agora
+</div>
+
+</div>
+
+<div class="info-line">
+
+<div class="info-left">
+
+<i class="fa-solid fa-layer-group"></i>
+
+<div>
+Produtos ativos
+</div>
+
+</div>
+
+<div
+class="info-right"
+id="ativos"
+>
+0
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* USUARIO */
+
+const usuario =
+JSON.parse(
+localStorage.getItem("usuarioLogado")
+) || {};
+
+document.getElementById("userName")
+.innerText =
+usuario.login || "Usuário";
+
+/* PRODUTOS */
+
+const produtos =
+JSON.parse(
+localStorage.getItem("produtosShopee")
+) || [];
+
+/* TOTAL */
+
+document.getElementById("totalProdutos")
+.innerText =
+produtos.length;
+
+document.getElementById("ativos")
+.innerText =
+produtos.length;
+
+</script>
+
+</body>
+</html>

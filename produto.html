@@ -1,0 +1,1449 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8"/>
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+/>
+
+<title>Produto Shopee</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+rel="stylesheet"
+/>
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+background:#f5f5f5;
+font-family:'Roboto',sans-serif;
+max-width:430px;
+margin:auto;
+overflow-x:hidden;
+color:#222;
+}
+
+/* HEADER */
+
+.header{
+position:fixed;
+top:0;
+left:50%;
+transform:translateX(-50%);
+width:100%;
+max-width:430px;
+height:54px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 12px;
+z-index:99999;
+}
+
+.icon-circle{
+width:42px;
+height:42px;
+border-radius:50%;
+background:rgba(0,0,0,.28);
+backdrop-filter:blur(5px);
+display:flex;
+align-items:center;
+justify-content:center;
+color:#fff;
+font-size:20px;
+cursor:pointer;
+}
+
+.header-right{
+display:flex;
+gap:10px;
+}
+
+/* GALERIA */
+
+.gallery{
+position:relative;
+background:#fff;
+}
+
+.main-image{
+width:100%;
+height:430px;
+object-fit:cover;
+display:block;
+background:#fff;
+}
+
+.counter{
+position:absolute;
+bottom:82px;
+right:12px;
+background:rgba(0,0,0,.45);
+padding:6px 12px;
+border-radius:20px;
+font-size:12px;
+color:#fff;
+}
+
+.thumbs{
+display:flex;
+gap:7px;
+padding:10px;
+overflow:auto;
+background:#fff;
+}
+
+.thumbs::-webkit-scrollbar{
+display:none;
+}
+
+.thumb{
+width:58px;
+height:58px;
+border-radius:8px;
+overflow:hidden;
+border:1px solid #eee;
+flex:none;
+cursor:pointer;
+background:#fff;
+}
+
+.thumb.active{
+border:2px solid #ee4d2d;
+}
+
+.thumb img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* CARD */
+
+.card{
+background:#fff;
+padding:12px;
+margin-bottom:8px;
+}
+
+/* PREÇO */
+
+.price-line{
+display:flex;
+justify-content:space-between;
+align-items:flex-end;
+}
+
+.price{
+font-size:20px;
+font-weight:700;
+color:#ee4d2d;
+}
+
+.old-price{
+margin-top:3px;
+font-size:12px;
+color:#999;
+text-decoration:line-through;
+}
+
+.sold{
+font-size:13px;
+color:#555;
+}
+
+.title{
+margin-top:10px;
+font-size:14px;
+line-height:22px;
+}
+
+/* CUPOM */
+
+.coupon{
+margin-top:10px;
+display:inline-flex;
+align-items:center;
+padding:5px 8px;
+border:1px solid #ffd1c5;
+background:#fff7f5;
+border-radius:4px;
+font-size:11px;
+color:#ee4d2d;
+}
+
+/* INFO */
+
+.info{
+margin-top:12px;
+border-top:1px solid #f3f3f3;
+}
+
+.info-item{
+height:50px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #f3f3f3;
+}
+
+.info-left{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.info-left i{
+font-size:15px;
+}
+
+.green{
+color:#26aa99;
+}
+
+.red{
+color:#ee4d2d;
+}
+
+.freight-main{
+font-size:13px;
+font-weight:500;
+color:#26aa99;
+}
+
+.freight-old{
+font-size:12px;
+color:#bbb;
+text-decoration:line-through;
+margin-left:4px;
+}
+
+.freight-new{
+font-size:13px;
+color:#222;
+margin-left:4px;
+}
+
+.info-text{
+font-size:13px;
+}
+
+.arrow{
+font-size:18px;
+color:#bbb;
+}
+
+/* ESPEC */
+
+.spec{
+background:#fff;
+padding:14px 12px;
+margin-bottom:8px;
+}
+
+.spec-title{
+font-size:14px;
+font-weight:700;
+margin-bottom:12px;
+}
+
+.spec-text{
+font-size:13px;
+line-height:22px;
+color:#555;
+}
+
+/* AVALIAÇÕES */
+
+.review-card{
+background:#fff;
+padding:14px 12px;
+margin-bottom:8px;
+}
+
+.review-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.review-left{
+display:flex;
+align-items:center;
+gap:7px;
+}
+
+.review-score{
+font-size:34px;
+font-weight:700;
+}
+
+.review-star{
+font-size:20px;
+color:#ffb400;
+}
+
+.review-title{
+font-size:14px;
+font-weight:500;
+}
+
+.review{
+margin-top:14px;
+padding-top:14px;
+border-top:1px solid #f3f3f3;
+}
+
+.review-user{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.avatar{
+width:28px;
+height:28px;
+border-radius:50%;
+background:#eee;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:12px;
+color:#888;
+}
+
+.review-name{
+font-size:12px;
+font-weight:500;
+}
+
+.review-stars{
+margin-top:2px;
+font-size:10px;
+color:#ffb400;
+}
+
+.review-text{
+margin-top:8px;
+font-size:13px;
+line-height:20px;
+}
+
+.review-images{
+display:flex;
+gap:6px;
+overflow:auto;
+margin-top:10px;
+}
+
+.review-images img{
+width:72px;
+height:72px;
+object-fit:cover;
+border-radius:6px;
+flex:none;
+}
+
+/* LOJA */
+
+.store-card{
+background:#fff;
+padding:14px 12px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:80px;
+}
+
+.store-left{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.store-photo{
+width:48px;
+height:48px;
+border-radius:50%;
+object-fit:cover;
+border:1px solid #eee;
+background:#f5f5f5;
+}
+
+.store-name{
+font-size:14px;
+font-weight:500;
+}
+
+.store-status{
+margin-top:2px;
+font-size:11px;
+color:#888;
+}
+
+.store-btn{
+height:34px;
+padding:0 14px;
+border:1px solid #ee4d2d;
+background:#fff;
+border-radius:8px;
+font-size:12px;
+color:#ee4d2d;
+}
+
+/* FOOTER */
+
+.footer{
+position:fixed;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:100%;
+max-width:430px;
+height:58px;
+display:flex;
+background:#fff;
+border-top:1px solid #eee;
+z-index:99999;
+}
+
+.footer-btn{
+width:24%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+color:#fff;
+}
+
+.chat{
+background:#2db7aa;
+}
+
+.cart{
+background:#27a89d;
+border-left:1px solid rgba(255,255,255,.2);
+}
+
+.buy{
+flex:1;
+background:#ee4d2d;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+color:#fff;
+cursor:pointer;
+}
+
+.buy small{
+font-size:10px;
+}
+
+.buy strong{
+font-size:16px;
+margin-top:2px;
+}
+
+/* MODAL */
+
+.modal-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.55);
+backdrop-filter:blur(3px);
+z-index:999999;
+display:none;
+}
+
+.modal-overlay.active{
+display:block;
+}
+
+.modal{
+position:absolute;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:100%;
+max-width:430px;
+background:#fff;
+border-radius:22px 22px 0 0;
+padding:14px;
+animation:up .25s ease;
+}
+
+@keyframes up{
+
+from{
+transform:translateX(-50%) translateY(100%);
+}
+
+to{
+transform:translateX(-50%) translateY(0);
+}
+
+}
+
+.modal-top{
+display:flex;
+gap:12px;
+position:relative;
+}
+
+.modal-image{
+width:92px;
+height:92px;
+border-radius:12px;
+overflow:hidden;
+background:#f5f5f5;
+}
+
+.modal-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.close{
+position:absolute;
+right:0;
+top:0;
+font-size:28px;
+color:#999;
+cursor:pointer;
+}
+
+.modal-price{
+font-size:26px;
+font-weight:700;
+color:#ee4d2d;
+}
+
+.modal-stock{
+margin-top:8px;
+font-size:13px;
+color:#777;
+}
+
+.modal-line{
+height:1px;
+background:#f2f2f2;
+margin:16px 0;
+}
+
+.option-title{
+font-size:14px;
+font-weight:500;
+margin-bottom:10px;
+}
+
+.options{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+}
+
+.option{
+padding:10px 14px;
+border:1px solid #ddd;
+border-radius:10px;
+font-size:13px;
+cursor:pointer;
+}
+
+.option.active{
+border:1.5px solid #ee4d2d;
+background:#fff5f2;
+color:#ee4d2d;
+}
+
+.qty-area{
+margin-top:22px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.qty-box{
+display:flex;
+align-items:center;
+}
+
+.qty-btn{
+width:36px;
+height:36px;
+border:1px solid #ddd;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+cursor:pointer;
+}
+
+.qty-number{
+width:48px;
+height:36px;
+border-top:1px solid #ddd;
+border-bottom:1px solid #ddd;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:14px;
+}
+
+.buy-now{
+width:100%;
+height:48px;
+border:none;
+border-radius:12px;
+background:#ee4d2d;
+color:#fff;
+font-size:16px;
+font-weight:500;
+margin-top:24px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+<div class="icon-circle back-btn">
+<i class="fa-solid fa-arrow-left"></i>
+</div>
+
+<div class="header-right">
+
+<div class="icon-circle">
+<i class="fa-brands fa-whatsapp"></i>
+</div>
+
+<div class="icon-circle share-btn">
+<i class="fa-solid fa-share-nodes"></i>
+</div>
+
+<div class="icon-circle">
+<i class="fa-solid fa-cart-shopping"></i>
+</div>
+
+</div>
+
+</div>
+
+<!-- GALERIA -->
+
+<div class="gallery">
+
+<img
+id="mainImage"
+class="main-image"
+src=""
+>
+
+<div
+class="counter"
+id="counter"
+>
+1/1
+</div>
+
+<div
+class="thumbs"
+id="thumbs"
+></div>
+
+</div>
+
+<!-- PRODUTO -->
+
+<div class="card">
+
+<div class="price-line">
+
+<div>
+
+<div
+class="price"
+id="price"
+>
+R$0,00
+</div>
+
+<div
+class="old-price"
+id="oldPrice"
+>
+R$0,00
+</div>
+
+</div>
+
+<div
+class="sold"
+id="sold"
+>
+0 vendidos
+</div>
+
+</div>
+
+<div
+class="title"
+id="title"
+>
+Produto
+</div>
+
+<div
+class="coupon"
+id="coupon"
+>
+Cupom OFF
+</div>
+
+<div class="info">
+
+<div class="info-item">
+
+<div class="info-left">
+
+<i class="fa-solid fa-truck green"></i>
+
+<div>
+
+<span class="freight-main">
+Frete grátis
+</span>
+
+<span class="freight-old">
+R$21,44
+</span>
+
+<span class="freight-new">
+R$0,00 com cupom
+</span>
+
+</div>
+
+</div>
+
+<div class="arrow">
+›
+</div>
+
+</div>
+
+<div class="info-item">
+
+<div class="info-left">
+
+<i class="fa-regular fa-credit-card red"></i>
+
+<div class="info-text">
+Parcele em até 12x sem juros
+</div>
+
+</div>
+
+<div class="arrow">
+›
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- DESCRIÇÃO -->
+
+<div class="spec">
+
+<div class="spec-title">
+Especificações e Descrição
+</div>
+
+<div
+class="spec-text"
+id="description"
+>
+Descrição produto
+</div>
+
+</div>
+
+<!-- AVALIAÇÕES -->
+
+<div class="review-card">
+
+<div class="review-header">
+
+<div class="review-left">
+
+<div class="review-score">
+5
+</div>
+
+<div class="review-star">
+★
+</div>
+
+<div class="review-title">
+Avaliações (<span id="reviewCount">0</span>)
+</div>
+
+</div>
+
+</div>
+
+<div id="reviews"></div>
+
+</div>
+
+<!-- LOJA -->
+
+<div class="store-card">
+
+<div class="store-left">
+
+<img
+id="storePhoto"
+class="store-photo"
+src=""
+>
+
+<div>
+
+<div
+class="store-name"
+id="storeName"
+>
+Minha Loja
+</div>
+
+<div class="store-status">
+Online hoje
+</div>
+
+</div>
+
+</div>
+
+<button class="store-btn">
+Ver Loja
+</button>
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+<div class="footer-btn chat">
+<i class="fa-regular fa-comment-dots"></i>
+</div>
+
+<div class="footer-btn cart">
+<i class="fa-solid fa-cart-plus"></i>
+</div>
+
+<div
+class="buy"
+id="openModal"
+>
+
+<small>
+Comprar Agora
+</small>
+
+<strong id="buyPrice">
+R$0,00
+</strong>
+
+</div>
+
+</div>
+
+<!-- MODAL -->
+
+<div
+class="modal-overlay"
+id="modalOverlay"
+>
+
+<div class="modal">
+
+<div class="modal-top">
+
+<div class="modal-image">
+
+<img
+id="modalImage"
+src=""
+>
+
+</div>
+
+<div>
+
+<div
+class="modal-price"
+id="modalPrice"
+>
+R$0,00
+</div>
+
+<div
+class="modal-stock"
+id="modalStock"
+>
+Estoque: 10
+</div>
+
+</div>
+
+<div
+class="close"
+id="closeModal"
+>
+×
+</div>
+
+</div>
+
+<div class="modal-line"></div>
+
+<div class="option-title">
+Cor
+</div>
+
+<div
+class="options"
+id="colorOptions"
+></div>
+
+<div class="option-title" style="margin-top:18px;">
+Combo
+</div>
+
+<div
+class="options"
+id="comboOptions"
+></div>
+
+<div class="qty-area">
+
+<div>
+Quantidade
+</div>
+
+<div class="qty-box">
+
+<div
+class="qty-btn"
+id="minus"
+>
+−
+</div>
+
+<div
+class="qty-number"
+id="qty"
+>
+1
+</div>
+
+<div
+class="qty-btn"
+id="plus"
+>
++
+</div>
+
+</div>
+
+</div>
+
+<button
+class="buy-now"
+id="buyNow"
+>
+Continuar
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* ====================================== */
+/* PEGAR ID */
+/* ====================================== */
+
+const params =
+new URLSearchParams(
+window.location.search
+);
+
+const produtoId =
+params.get("id");
+
+/* ====================================== */
+/* PRODUTOS */
+/* ====================================== */
+
+const produtos =
+JSON.parse(
+localStorage.getItem("produtosShopee")
+) || [];
+
+/* ====================================== */
+/* PRODUTO */
+/* ====================================== */
+
+let produto = null;
+
+if(produtoId){
+
+produto =
+produtos.find(
+p => String(p.id) === String(produtoId)
+);
+
+}
+
+/* FALLBACK */
+
+if(!produto){
+
+produto =
+JSON.parse(
+localStorage.getItem("produtoShopee")
+) || {};
+
+}
+
+/* ====================================== */
+/* GALERIA */
+/* ====================================== */
+
+const fotos = [
+
+produto.fotoPrincipal,
+...(produto.miniaturas || [])
+
+].filter(Boolean);
+
+const mainImage =
+document.getElementById("mainImage");
+
+mainImage.src =
+fotos[0] ||
+"https://via.placeholder.com/500";
+
+document.getElementById("counter")
+.innerText =
+`1/${fotos.length}`;
+
+const thumbs =
+document.getElementById("thumbs");
+
+fotos.forEach((foto,index)=>{
+
+const div =
+document.createElement("div");
+
+div.className =
+index === 0
+? "thumb active"
+: "thumb";
+
+div.innerHTML =
+`<img src="${foto}">`;
+
+div.onclick = ()=>{
+
+mainImage.src = foto;
+
+document.getElementById("counter")
+.innerText =
+`${index + 1}/${fotos.length}`;
+
+document.querySelectorAll(".thumb")
+.forEach(t=>{
+
+t.classList.remove("active");
+
+});
+
+div.classList.add("active");
+
+};
+
+thumbs.appendChild(div);
+
+});
+
+/* ====================================== */
+/* TEXTOS */
+/* ====================================== */
+
+document.getElementById("title")
+.innerText =
+produto.nome || "Produto";
+
+document.getElementById("price")
+.innerText =
+`R$${produto.preco || "0,00"}`;
+
+document.getElementById("oldPrice")
+.innerText =
+`R$${produto.precoAntigo || "0,00"}`;
+
+document.getElementById("buyPrice")
+.innerText =
+`R$${produto.preco || "0,00"}`;
+
+document.getElementById("sold")
+.innerText =
+`${produto.vendidos || 0} vendidos`;
+
+document.getElementById("description")
+.innerText =
+produto.descricao || "Descrição produto";
+
+/* CUPOM */
+
+if(produto.cupons?.length){
+
+document.getElementById("coupon")
+.innerText =
+produto.cupons[0];
+
+}
+
+/* LOJA */
+
+document.getElementById("storeName")
+.innerText =
+produto.loja || "Minha Loja";
+
+document.getElementById("storePhoto").src =
+produto.fotoLoja ||
+"https://cdn-icons-png.flaticon.com/512/1077/1077114.png";
+
+/* ====================================== */
+/* REVIEWS */
+/* ====================================== */
+
+const reviews =
+produto.reviews || [];
+
+document.getElementById("reviewCount")
+.innerText =
+reviews.length;
+
+const reviewsBox =
+document.getElementById("reviews");
+
+reviews.slice(0,2).forEach(review=>{
+
+const div =
+document.createElement("div");
+
+div.className = "review";
+
+div.innerHTML = `
+
+<div class="review-user">
+
+<div class="avatar">
+<i class="fa-solid fa-user"></i>
+</div>
+
+<div>
+
+<div class="review-name">
+${review.nome || "Cliente"}
+</div>
+
+<div class="review-stars">
+★★★★★
+</div>
+
+</div>
+
+</div>
+
+<div class="review-text">
+${review.texto || ""}
+</div>
+
+<div class="review-images">
+
+${(review.fotos || [])
+.map(f=>`<img src="${f}">`)
+.join("")}
+
+</div>
+
+`;
+
+reviewsBox.appendChild(div);
+
+});
+
+/* ====================================== */
+/* SHARE */
+/* ====================================== */
+
+document.querySelector(".share-btn")
+.onclick = async ()=>{
+
+try{
+
+await navigator.share({
+
+title:
+produto.nome || "Produto",
+
+url:
+window.location.href
+
+});
+
+}catch(e){}
+
+};
+
+/* ====================================== */
+/* MODAL */
+/* ====================================== */
+
+const overlay =
+document.getElementById("modalOverlay");
+
+document.getElementById("openModal")
+.onclick = ()=>{
+
+overlay.classList.add("active");
+
+document.getElementById("modalImage").src =
+produto.fotoPrincipal ||
+mainImage.src;
+
+document.getElementById("modalPrice")
+.innerText =
+`R$${produto.preco || "0,00"}`;
+
+document.getElementById("modalStock")
+.innerText =
+`Estoque: ${produto.estoque || 0}`;
+
+};
+
+/* FECHAR */
+
+document.getElementById("closeModal")
+.onclick = ()=>{
+
+overlay.classList.remove("active");
+
+};
+
+overlay.onclick = (e)=>{
+
+if(e.target === overlay){
+
+overlay.classList.remove("active");
+
+}
+
+};
+
+/* ====================================== */
+/* CORES */
+/* ====================================== */
+
+const colorOptions =
+document.getElementById("colorOptions");
+
+(produto.cores || ["Padrão"])
+.forEach((cor,index)=>{
+
+const div =
+document.createElement("div");
+
+div.className =
+index === 0
+? "option active"
+: "option";
+
+div.innerText = cor;
+
+div.onclick = ()=>{
+
+colorOptions
+.querySelectorAll(".option")
+.forEach(el=>{
+
+el.classList.remove("active");
+
+});
+
+div.classList.add("active");
+
+};
+
+colorOptions.appendChild(div);
+
+});
+
+/* ====================================== */
+/* COMBOS */
+/* ====================================== */
+
+const comboOptions =
+document.getElementById("comboOptions");
+
+(produto.combos || ["1 Unidade"])
+.forEach((combo,index)=>{
+
+const div =
+document.createElement("div");
+
+div.className =
+index === 0
+? "option active"
+: "option";
+
+div.innerText = combo;
+
+div.onclick = ()=>{
+
+comboOptions
+.querySelectorAll(".option")
+.forEach(el=>{
+
+el.classList.remove("active");
+
+});
+
+div.classList.add("active");
+
+};
+
+comboOptions.appendChild(div);
+
+});
+
+/* ====================================== */
+/* QUANTIDADE */
+/* ====================================== */
+
+let quantidade = 1;
+
+document.getElementById("plus")
+.onclick = ()=>{
+
+quantidade++;
+
+document.getElementById("qty")
+.innerText =
+quantidade;
+
+};
+
+document.getElementById("minus")
+.onclick = ()=>{
+
+if(quantidade > 1){
+
+quantidade--;
+
+document.getElementById("qty")
+.innerText =
+quantidade;
+
+}
+
+};
+
+/* ====================================== */
+/* COMPRAR */
+/* ====================================== */
+
+document.getElementById("buyNow")
+.onclick = ()=>{
+
+const cor =
+document.querySelector(
+"#colorOptions .active"
+)?.innerText || "";
+
+const combo =
+document.querySelector(
+"#comboOptions .active"
+)?.innerText || "";
+
+localStorage.setItem(
+"compraShopee",
+JSON.stringify({
+
+produtoId:
+produto.id,
+
+quantidade,
+
+cor,
+
+combo
+
+})
+);
+
+localStorage.setItem(
+"produtoShopee",
+JSON.stringify(produto)
+);
+
+window.location.href =
+"checkout.html";
+
+};
+
+</script>
+
+</body>
+</html>

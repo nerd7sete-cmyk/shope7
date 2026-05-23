@@ -1,0 +1,456 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8"/>
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+/>
+
+<title>Login Painel</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap"
+rel="stylesheet"
+/>
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Roboto',sans-serif;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+background:#f5f5f5;
+max-width:430px;
+margin:auto;
+min-height:100vh;
+overflow-x:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+/* BACKGROUND */
+
+.bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:240px;
+background:
+linear-gradient(
+135deg,
+#ee4d2d,
+#ff7b5c
+);
+z-index:-1;
+border-radius:0 0 40px 40px;
+}
+
+/* LOGIN */
+
+.login-box{
+width:100%;
+background:#fff;
+border-radius:32px;
+padding:26px;
+box-shadow:
+0 15px 40px rgba(0,0,0,.08);
+border:1px solid #eee;
+animation:show .25s ease;
+}
+
+@keyframes show{
+
+from{
+opacity:0;
+transform:translateY(15px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* LOGO */
+
+.logo-area{
+display:flex;
+flex-direction:column;
+align-items:center;
+margin-bottom:26px;
+}
+
+.logo{
+width:82px;
+height:82px;
+border-radius:26px;
+background:
+linear-gradient(
+135deg,
+#ee4d2d,
+#ff7b5c
+);
+
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:34px;
+color:#fff;
+box-shadow:
+0 10px 24px rgba(238,77,45,.25);
+}
+
+.logo-title{
+margin-top:18px;
+font-size:28px;
+font-weight:900;
+color:#222;
+}
+
+.logo-sub{
+margin-top:8px;
+font-size:13px;
+text-align:center;
+line-height:22px;
+color:#777;
+}
+
+/* INPUT */
+
+.label{
+font-size:13px;
+font-weight:700;
+margin-bottom:8px;
+color:#333;
+}
+
+.input-box{
+height:56px;
+border-radius:18px;
+border:1px solid #e7e7e7;
+display:flex;
+align-items:center;
+padding:0 16px;
+margin-bottom:18px;
+background:#fff;
+transition:.2s;
+}
+
+.input-box:focus-within{
+border-color:#ee4d2d;
+box-shadow:
+0 0 0 4px rgba(238,77,45,.08);
+}
+
+.input-box i{
+font-size:18px;
+color:#999;
+margin-right:12px;
+}
+
+.input-box input{
+flex:1;
+height:100%;
+border:none;
+outline:none;
+font-size:15px;
+background:none;
+color:#222;
+}
+
+.eye{
+cursor:pointer;
+color:#999;
+}
+
+/* BUTTON */
+
+.login-btn{
+width:100%;
+height:56px;
+border:none;
+border-radius:18px;
+background:
+linear-gradient(
+135deg,
+#ee4d2d,
+#ff7b5c
+);
+
+color:#fff;
+font-size:17px;
+font-weight:900;
+cursor:pointer;
+margin-top:8px;
+box-shadow:
+0 10px 24px rgba(238,77,45,.18);
+}
+
+.login-btn:active{
+transform:scale(.98);
+}
+
+/* INFO */
+
+.info{
+margin-top:22px;
+padding:18px;
+border-radius:22px;
+background:#fafafa;
+border:1px solid #eee;
+}
+
+.info-top{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:800;
+font-size:15px;
+}
+
+.info-top i{
+color:#ee4d2d;
+}
+
+.info-text{
+margin-top:10px;
+font-size:13px;
+line-height:22px;
+color:#777;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="login-box">
+
+<!-- LOGO -->
+
+<div class="logo-area">
+
+<div class="logo">
+<i class="fa-solid fa-store"></i>
+</div>
+
+<div class="logo-title">
+Painel Shope7
+</div>
+
+<div class="logo-sub">
+Faça login para acessar seu painel<br>
+de anúncios e produtos.
+</div>
+
+</div>
+
+<!-- LOGIN -->
+
+<div class="label">
+Login
+</div>
+
+<div class="input-box">
+
+<i class="fa-solid fa-user"></i>
+
+<input
+type="text"
+id="login"
+placeholder="Digite seu login"
+/>
+
+</div>
+
+<!-- SENHA -->
+
+<div class="label">
+Senha
+</div>
+
+<div class="input-box">
+
+<i class="fa-solid fa-lock"></i>
+
+<input
+type="password"
+id="senha"
+placeholder="Digite sua senha"
+/>
+
+<i
+class="fa-regular fa-eye eye"
+id="toggleSenha"
+></i>
+
+</div>
+
+<!-- BOTAO -->
+
+<button
+class="login-btn"
+id="entrar"
+>
+Entrar no Painel
+</button>
+
+<!-- INFO -->
+
+<div class="info">
+
+<div class="info-top">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+<div>
+Área Protegida
+</div>
+
+</div>
+
+<div class="info-text">
+O sistema identifica automaticamente
+administradores e usuários cadastrados.
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* MOSTRAR SENHA */
+
+const senhaInput =
+document.getElementById("senha");
+
+const toggleSenha =
+document.getElementById("toggleSenha");
+
+toggleSenha.onclick = ()=>{
+
+if(senhaInput.type === "password"){
+
+senhaInput.type = "text";
+
+toggleSenha.className =
+"fa-regular fa-eye-slash eye";
+
+}else{
+
+senhaInput.type = "password";
+
+toggleSenha.className =
+"fa-regular fa-eye eye";
+
+}
+
+};
+
+/* LOGIN */
+
+document.getElementById("entrar")
+.onclick = ()=>{
+
+const login =
+document.getElementById("login")
+.value
+.trim();
+
+const senha =
+document.getElementById("senha")
+.value
+.trim();
+
+/* ADMIN */
+
+const adminLogin = "admin";
+const adminSenha = "123456";
+
+/* USUARIOS */
+
+const usuarios =
+JSON.parse(
+localStorage.getItem("usuariosPainel")
+) || [];
+
+/* LOGIN ADMIN */
+
+if(
+login === adminLogin &&
+senha === adminSenha
+){
+
+localStorage.setItem(
+"usuarioLogado",
+JSON.stringify({
+
+login:"Administrador",
+tipo:"admin"
+
+})
+);
+
+window.location.href =
+"admin.html";
+
+return;
+
+}
+
+/* LOGIN USUARIO */
+
+const usuario =
+usuarios.find(u=>
+u.login === login &&
+u.senha === senha
+);
+
+if(usuario){
+
+localStorage.setItem(
+"usuarioLogado",
+JSON.stringify(usuario)
+);
+
+window.location.href =
+"dashboard-usuario.html";
+
+return;
+
+}
+
+/* ERRO */
+
+alert("Login ou senha inválidos");
+
+};
+
+</script>
+
+</body>
+</html>
